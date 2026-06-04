@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whispere</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="logo-container">
+          <div class="logo-pulse"></div>
+          <h1>Whispere</h1>
+        </div>
+        <p class="subtitle">Dictate anywhere with a hotkey.</p>
+      </header>
+
+      <main>
+        <section class="card">
+          <h2>Hotkey Configuration</h2>
+          <div class="setting-group">
+            <label for="hotkey-input">Global Shortcut</label>
+            <div class="input-wrapper">
+              <input type="text" id="hotkey-input" readonly placeholder="Press to bind..." />
+              <button id="record-hotkey-btn" class="btn primary">Record</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Model Configuration</h2>
+          
+          <div class="setting-group">
+            <label>Transcription Provider</label>
+            <div class="segmented-control">
+              <input type="radio" id="provider-local" name="provider" value="local" checked>
+              <label for="provider-local">Local Model</label>
+              
+              <input type="radio" id="provider-remote" name="provider" value="remote">
+              <label for="provider-remote">Remote API</label>
+            </div>
+          </div>
+
+          <div id="remote-settings" class="collapsible hidden">
+            <div class="setting-group">
+              <label for="api-key">OpenAI API Key</label>
+              <input type="password" id="api-key" placeholder="sk-..." />
+            </div>
+            <div class="setting-group">
+              <label for="api-endpoint">API Endpoint</label>
+              <input type="text" id="api-endpoint" placeholder="https://api.openai.com/v1/audio/transcriptions" value="https://api.openai.com/v1/audio/transcriptions" />
+            </div>
+          </div>
+
+          <div id="local-settings" class="collapsible">
+            <p class="info-text">Using optimized local Whisper on Apple Silicon.</p>
+            <div class="setting-group">
+              <label for="local-endpoint">Local Server URL</label>
+              <input type="text" id="local-endpoint" placeholder="http://localhost:8080/v1/audio/transcriptions" value="http://localhost:8080/v1/audio/transcriptions" />
+            </div>
+            <div class="setting-group">
+              <label for="local-model-select">Local Model</label>
+              <div class="input-wrapper">
+                <select id="local-model-select" class="select-input">
+                  <option value="">Loading models...</option>
+                </select>
+                <button id="refresh-models-btn" class="btn secondary">Refresh</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="status-bar">
+          <div class="status-indicator online"></div>
+          <span id="status-text">Ready to record</span>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
